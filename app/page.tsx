@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 
 const cases = [
   { market: '中东 · 沙特', title: 'TikTok Shop 上新转化低', need: '需要懂阿语内容、本地达人和履约链路的人才', tag: '增长验证', budget: '¥8,000 起' },
@@ -15,6 +16,8 @@ const stages = [
 ]
 
 export default function Home() {
+  const [audience, setAudience] = useState<'company' | 'talent'>('company')
+
   return (
     <main className="min-h-screen bg-[#fbfcfe] text-slate-900">
       <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -28,7 +31,9 @@ export default function Home() {
             <Link href="/enterprise">企业问题池</Link>
             <Link href="/consulting">求职咨询</Link>
           </div>
-          <Link href="/consulting" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">免费生成技能图谱</Link>
+          <Link href={audience === 'company' ? '/enterprise' : '/talent'} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">
+            {audience === 'company' ? '发布问题' : '建立画像'}
+          </Link>
         </div>
       </nav>
 
@@ -36,12 +41,16 @@ export default function Home() {
         <div>
           <p className="mb-5 inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800">出海人才价值重塑 · MVP Demo</p>
           <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-6xl">
-            AI 解码隐性经验，生成<br /><span className="text-blue-700">可被精准匹配的原子技能</span>
+            让真实业务问题，找到<br /><span className="text-blue-700">被验证过的人才能力</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Duduhire 是出海与 AI 人才的能力解码器。我们把 Title 背后的项目经验拆成原子技能，让企业从业务痛点出发，拼出真正需要的破局者。</p>
-          <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
-            <Link href="/consulting" className="rounded-xl border-2 border-blue-600 bg-blue-50 p-5 text-left"><p className="text-sm font-semibold text-blue-700">我是出海 / AI 人才</p><p className="mt-2 text-lg font-semibold">生成原子技能图谱</p><p className="mt-2 text-sm leading-6 text-slate-600">解码隐性经验，获得全职与微顾问机会。</p><span className="mt-4 inline-block text-sm font-medium text-blue-700">进入人才端 →</span></Link>
-            <Link href="/enterprise" className="rounded-xl border border-slate-300 bg-white p-5 text-left"><p className="text-sm font-semibold text-slate-600">我是企业老板 / 业务负责人</p><p className="mt-2 text-lg font-semibold">诊断业务痛点</p><p className="mt-2 text-sm leading-6 text-slate-600">把问题翻译成技能组合，匹配 Top 3 破局者。</p><span className="mt-4 inline-block text-sm font-medium text-blue-700">进入企业端 →</span></Link>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Duduhire 先把项目经历拆解为可验证的原子技能，再连接出海企业的紧急问题与具备实战能力的人才。先完成能力验证，再从小额付费试单开始。</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button onClick={() => setAudience('company')} className={`rounded-lg px-4 py-2.5 text-sm font-medium ${audience === 'company' ? 'bg-blue-700 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}>我是出海企业</button>
+            <button onClick={() => setAudience('talent')} className={`rounded-lg px-4 py-2.5 text-sm font-medium ${audience === 'talent' ? 'bg-blue-700 text-white' : 'border border-slate-300 bg-white text-slate-700'}`}>我是出海人才</button>
+          </div>
+          <div className="mt-5 flex items-center gap-4 text-sm text-slate-600">
+            <Link className="font-medium text-blue-700" href={audience === 'company' ? '/enterprise' : '/talent'}>{audience === 'company' ? '提交一个真实业务问题 →' : '建立我的能力画像 →'}</Link>
+            <Link href="/consulting">先做求职诊断</Link>
           </div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
