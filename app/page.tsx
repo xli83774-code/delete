@@ -28,7 +28,7 @@ export default function Home() {
             <Link href="/enterprise">企业问题池</Link>
             <Link href="/consulting">求职咨询</Link>
           </div>
-          <Link href="/consulting" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">免费生成技能图谱</Link>
+          <Link href="/auth" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">登录 / 选择身份</Link>
         </div>
       </nav>
 
@@ -39,10 +39,7 @@ export default function Home() {
             AI 解码隐性经验，生成<br /><span className="text-blue-700">可被精准匹配的原子技能</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Duduhire 是出海与 AI 人才的能力解码器。我们把 Title 背后的项目经验拆成原子技能，让企业从业务痛点出发，拼出真正需要的破局者。</p>
-          <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
-            <Link href="/consulting" className="rounded-xl border-2 border-blue-600 bg-blue-50 p-5 text-left"><p className="text-sm font-semibold text-blue-700">我是出海 / AI 人才</p><p className="mt-2 text-lg font-semibold">生成原子技能图谱</p><p className="mt-2 text-sm leading-6 text-slate-600">解码隐性经验，获得全职与微顾问机会。</p><span className="mt-4 inline-block text-sm font-medium text-blue-700">进入人才端 →</span></Link>
-            <Link href="/enterprise" className="rounded-xl border border-slate-300 bg-white p-5 text-left"><p className="text-sm font-semibold text-slate-600">我是企业老板 / 业务负责人</p><p className="mt-2 text-lg font-semibold">诊断业务痛点</p><p className="mt-2 text-sm leading-6 text-slate-600">把问题翻译成技能组合，匹配 Top 3 破局者。</p><span className="mt-4 inline-block text-sm font-medium text-blue-700">进入企业端 →</span></Link>
-          </div>
+          <div className="mt-8"><Link href="/auth" className="inline-flex rounded-lg bg-blue-700 px-6 py-3 font-medium text-white">登录后进入专属工作台 →</Link><p className="mt-3 text-sm text-slate-500">登录时选择企业或人才身份，系统自动进入对应端。</p></div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4"><div><p className="text-sm font-medium">本周能力验证看板</p><p className="mt-1 text-xs text-slate-500">面向出海企业的真实问题</p></div><span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">运行中</span></div>
